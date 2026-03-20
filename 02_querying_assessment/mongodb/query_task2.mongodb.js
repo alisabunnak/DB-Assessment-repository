@@ -18,4 +18,23 @@
 // Write in English or Thai. Do not skip this step.
 //
 // Your thinking:
-//
+//โจทย์ต้องการดูออเดอร์ทั้งหมดที่ Jane Doe เป็นผู้รับผิดชอบ
+// ใน collection orders ข้อมูลพนักงานถูกเก็บแบบซ้อนอยู่ใน field staff
+// ดังนั้นต้องกรองเอกสารที่ staff.first_name เป็น "Jane"
+// และ staff.last_name เป็น "Doe"
+// โดยต้องการแสดงเฉพาะ order_date และ total_price
+// จึงจะเลือกแสดงเฉพาะ 2 ฟิลด์นี้และไม่แสดง _id
+
+use("chrome-burger-db"); //เลือกใช้ฐานข้อมูล chrome-burger-db
+
+db.getCollection("orders").find(
+  {
+    "staff.first_name": "Jane",
+    "staff.last_name": "Doe"
+  },
+  {
+    order_date: 1,
+    total_price: 1,
+    _id: 0
+  }
+)

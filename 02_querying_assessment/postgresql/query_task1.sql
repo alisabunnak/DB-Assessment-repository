@@ -4,11 +4,9 @@
 -- so the designer can produce an accurate board without having to check each item manually.
 --
 -- Hint: Write a query to find the name and price of all menu items that are in the 'Side' category.
-
--- Bonus: The dataset is identical in the MongoDB database, meaning the same business insight can be retrieved.
+ -- Bonus: The dataset is identical in the MongoDB database, meaning the same business insight can be retrieved.
 -- Write the equivalent query for MongoDB. See query_task1_bonus.mongodb.js
-
--- ---------------------------------------------------------------
+ -- ---------------------------------------------------------------
 -- Your thinking process (required)
 -- ---------------------------------------------------------------
 -- Before writing your query, explain in your own words how you
@@ -17,4 +15,12 @@
 -- Write in English or Thai. Do not skip this step.
 --
 -- Your thinking:
---
+--The owner wants to update the printed menu board that displays only the side dishes.
+-- only the side dishes แปลว่าเอาเฉพาะกลุ่มนี้ ='side'
+-- They need a list of every item in the 'Side' category along with its current price,
+-- a list of every item แปลว่าเอาทุกไอเท็มที่อยู่ใน 'Side' category พร้อมราคา
+
+SELECT name,
+       price
+FROM MenuItems
+WHERE category='Side'

@@ -20,3 +20,30 @@
 //
 // Your thinking:
 //
+
+use("chrome-burger-db"); //เลือกฐานข้อมูล chrome_burger เพื่อทำงานกับ collection ที่เกี่ยวข้อง
+
+db.ingredients.aggregate([ //เริ่มต้นการใช้ aggregate กับ collection ingredients
+  {
+    $lookup: { //ใช้ $lookup เพื่อเชื่อม collection ingredients กับ suppliers
+      from: "suppliers", //ระบุ collection ที่จะเชื่อมคือ suppliers
+      localField: "supplier_id", //ระบุฟิลด์ใน collection ingredients ที่ใช้เชื่อมคือ supplier_id
+      foreignField: "_id", //ระบุฟิลด์ใน collection suppliers ที่ใช้เชื่อมคือ _id
+      as: "supplier_info" //ระบุชื่อฟิลด์ใหม่ที่จะเก็บข้อมูลที่เชื่อมมาจาก suppliers ว่า supplier_info
+    }
+  },
+  {
+    $unwind: "$supplier_info" //ใช้ $unwind เพื่อแยกข้อมูลใน supplier_info ออกมาเป็นเอกสารแยกกัน
+  },
+  {
+    $match: {
+      "supplier_info.name": "Freshest Farm Produce" //ใช้ $match เพื่อกรองเฉพาะเอกสารที่ supplier_info.name เท่ากับ 'Freshest Farm Produce'
+    }
+  },
+  {
+    $project: { //ใช้ $project เพื่อเลือกเฉพาะฟิลด์ที่ต้องการแสดงคือ name ของวัตถุดิบ และไม่แสดง _id
+      _id: 0,// ไม่แสดง _id
+      name: 1 //แสดงเฉพาะฟิลด์ name ของวัตถุดิบ
+    }
+  }
+])

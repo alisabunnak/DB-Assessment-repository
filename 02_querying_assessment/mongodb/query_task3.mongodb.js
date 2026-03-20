@@ -17,4 +17,23 @@
 // Write in English or Thai. Do not skip this step.
 //
 // Your thinking:
-//
+// โจทย์ต้องการรายการวัตถุดิบทั้งหมดที่มี stock level ตั้งแต่ 100 ขึ้นไป
+// ดังนั้นต้องใช้ข้อมูลจาก collection ingredients
+// ฟิลด์ที่เกี่ยวข้องคือ name และ stock_level
+// เนื่องจาก stock_level ถูกเก็บเป็น Decimal128
+// จึงจะใช้ find() ร่วมกับ $gte เพื่อกรองวัตถุดิบที่มี stock_level
+// มากกว่าหรือเท่ากับ 100.00
+// แล้วแสดงเฉพาะ name และ stock_level
+
+use("chrome-burger-db"); //เลือกใช้ฐานข้อมูล chrome-burger-db
+
+db.getCollection("ingredients").find(
+  {
+    stock_level: { $gte: Decimal128("100.00") }
+  },
+  {
+    name: 1,
+    stock_level: 1,
+    _id: 0
+  }
+)

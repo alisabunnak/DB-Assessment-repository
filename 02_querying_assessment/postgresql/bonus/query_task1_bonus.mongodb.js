@@ -17,4 +17,10 @@
 // Write in English or Thai. Do not skip this step.
 //
 // Your thinking:
-//
+
+use("chrome-burger-db"); //เลือกใช้ฐานข้อมูล chrome-burger-db
+
+db.menu_items.find( //ค้นหาใน collection menu_items
+  { category: "Side" }, //เงื่อนไขที่ต้องการคือ category ต้องเป็น 'Side'
+  { name: 1, price: 1, _id: 0 } //กำหนดให้แสดงเฉพาะ name และ price โดยไม่แสดง _id
+)

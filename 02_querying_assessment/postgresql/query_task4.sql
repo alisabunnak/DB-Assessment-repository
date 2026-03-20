@@ -4,11 +4,9 @@
 -- which ingredients depend on that supplier, so they can assess the impact on the menu.
 --
 -- Hint: Write a query to find the names of all ingredients supplied by 'Freshest Farm Produce'.
-
--- Bonus: The dataset is identical in the MongoDB database, meaning the same business insight can be retrieved.
+ -- Bonus: The dataset is identical in the MongoDB database, meaning the same business insight can be retrieved.
 -- Write the equivalent query for MongoDB. See query_task4_bonus.mongodb.js
-
--- ---------------------------------------------------------------
+ -- ---------------------------------------------------------------
 -- Your thinking process (required)
 -- ---------------------------------------------------------------
 -- Before writing your query, explain in your own words how you
@@ -17,4 +15,15 @@
 -- Write in English or Thai. Do not skip this step.
 --
 -- Your thinking:
---
+-- Freshest Farm Produce จะส่งของช้าในรอบถัดไป
+-- they need to know exactly which ingredients depend on that supplier อยากรู้ว่ามีวัตถุดิบกี่อย่างที่จัดส่งจาก supplier นี้
+-- โจทย์ต้องการหาวัตถุดิบทั้งหมดที่มาจาก supplier ชื่อ 'Freshest Farm Produce'
+-- ดังนั้นต้องใช้ข้อมูลจากตาราง Ingredients และ Suppliers
+-- จะใช้ JOIN เชื่อมทั้งสองตารางด้วย supplier_id
+-- แล้วใช้ WHERE เพื่อกรองเฉพาะ supplier ที่ชื่อ 'Freshest Farm Produce'
+-- สุดท้ายเลือกแสดงเฉพาะชื่อวัตถุดิบ
+
+SELECT i.name
+FROM Ingredients i
+JOIN Suppliers s ON i.supplier_id = s.supplier_id
+WHERE s.name = 'Freshest Farm Produce';

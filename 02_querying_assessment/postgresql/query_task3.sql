@@ -6,11 +6,9 @@
 -- Hint: Write a query to find the total number of orders processed by each staff member.
 -- The result should show the staff member's full name (concatenated) and their total order count,
 -- ordered by the count in descending order.
-
--- Bonus: The dataset is identical in the MongoDB database, meaning the same business insight can be retrieved.
+ -- Bonus: The dataset is identical in the MongoDB database, meaning the same business insight can be retrieved.
 -- Write the equivalent query for MongoDB. See query_task3_bonus.mongodb.js
-
--- ---------------------------------------------------------------
+ -- ---------------------------------------------------------------
 -- Your thinking process (required)
 -- ---------------------------------------------------------------
 -- Before writing your query, explain in your own words how you
@@ -19,4 +17,17 @@
 -- Write in English or Thai. Do not skip this step.
 --
 -- Your thinking:
---
+-- the owner wants to reward the hardest-working cashiers.: ให้รางวัลแคชเชียร์ที่ทำงานหนักที่สุด
+-- want to see how many orders each staff member has processed : ต้องการเห็นว่าพนักงานแต่ละคนทำได้กี่ออเดอร์ 
+-- with the busiest staff member appearing at the top of the list : เรียงจากมากไปน้อย 
+ 
+SELECT s.first_name, 
+       s.last_name, 
+       COUNT(o.order_id) AS total_orders
+FROM Staff s
+JOIN Orders o ON s.staff_id = o.staff_id 
+WHERE s.role = 'Cashier'
+GROUP BY s.staff_id,
+         s.first_name,
+         s.last_name
+ORDER BY total_orders DESC;

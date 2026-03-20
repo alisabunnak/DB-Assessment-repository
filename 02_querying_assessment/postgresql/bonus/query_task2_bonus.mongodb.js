@@ -18,3 +18,9 @@
 //
 // Your thinking:
 //
+use("chrome-burger-db"); //เลือกใช้ฐานข้อมูล chrome-burger-db
+
+db.staff.find(
+  { role: "Cook" },
+  { first_name: 1, last_name: 1, _id: 0 }
+)

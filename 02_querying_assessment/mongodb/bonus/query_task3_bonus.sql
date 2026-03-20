@@ -17,4 +17,11 @@
 -- Write in English or Thai. Do not skip this step.
 --
 -- Your thinking:
---
+-- โจทย์ต้องการชื่อวัตถุดิบทั้งหมดที่มี stock level ตั้งแต่ 100 ขึ้นไป
+-- ดังนั้นต้องใช้ข้อมูลจากตาราง Ingredients
+-- คอลัมน์ที่ต้องการแสดงคือ name
+-- จะใช้ WHERE เพื่อกรองเฉพาะแถวที่ stock_level มากกว่าหรือเท่ากับ 100
+
+SELECT name
+FROM Ingredients
+WHERE stock_level >= 100;

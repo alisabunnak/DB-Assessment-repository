@@ -18,4 +18,17 @@
 -- Write in English or Thai. Do not skip this step.
 --
 -- Your thinking:
---
+-- โจทย์ต้องการดูออเดอร์ทั้งหมดที่ Jane Doe เป็นคนรับผิดชอบ
+-- ดังนั้นต้องใช้ข้อมูลจากตาราง Orders และ Staff
+-- โดย Orders มีข้อมูล order_date และ total_price
+-- ส่วน Staff มีชื่อพนักงาน
+-- จะใช้ JOIN เพื่อเชื่อมตาราง Orders กับ Staff ผ่าน staff_id
+-- แล้วใช้ WHERE เพื่อกรองเฉพาะออเดอร์ของ Jane Doe
+-- จากนั้นแสดงเฉพาะ order_date และ total_price
+
+
+SELECT o.order_date, o.total_price
+FROM Orders o
+JOIN Staff s ON o.staff_id = s.staff_id
+WHERE s.first_name = 'Jane'
+  AND s.last_name = 'Doe';

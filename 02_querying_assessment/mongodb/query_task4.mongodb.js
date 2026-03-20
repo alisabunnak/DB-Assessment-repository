@@ -18,4 +18,26 @@
 // Write in English or Thai. Do not skip this step.
 //
 // Your thinking:
-//
+// โจทย์ต้องการหายอดรายได้รวมจากออเดอร์ทั้งหมดที่บันทึกไว้
+// ดังนั้นต้องใช้ข้อมูลจาก collection orders
+// ฟิลด์ที่เกี่ยวข้องคือ total_price เพราะเป็นมูลค่าของแต่ละออเดอร์
+// จะใช้ aggregate() ร่วมกับ $group เพื่อรวมค่า total_price ทั้งหมดเข้าด้วยกัน
+// และเนื่องจากผลลัพธ์ต้องเป็นค่าเดียวชื่อ total_revenue
+// จึงจะรวมทุกเอกสารให้อยู่ในผลลัพธ์เดียวและแสดงฟิลด์ชื่อ total_revenue
+
+use("chrome-burger-db"); //เลือกใช้ฐานข้อมูล chrome-burger-db
+
+db.getCollection("orders").aggregate([
+  {
+    $group: {
+      _id: null,
+      total_revenue: { $sum: "$total_price" }
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      total_revenue: 1
+    }
+  }
+])
